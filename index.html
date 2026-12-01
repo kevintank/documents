@@ -140,7 +140,7 @@ function update(dt){
  for(let i=B.length-1;i>=0;i--){const b=B[i];b.x+=b.vx*dt;b.y+=b.vy*dt;
   if(b.x<-30||b.x>W+30||b.y<-30||b.y>H+30){B.splice(i,1);continue}
   const d2=(b.x-p.x)**2+(b.y-p.y)**2;
-  if(inv<=0&&d2<(b.r+p.r)**2){hit();if(st!=='play')return;continue}
+  if(inv<=0&&d2<(b.r+p.r)**2){hit();if(st!=='play')return;break}
   if(!b.g&&d2<(b.r+p.r+16)**2){b.g=1;graze++;score+=15;boom(p.x,p.y,4,'#ffffff');SFX.graze()}}
  $('sc').textContent=Math.floor(score)}
 function draw(){
@@ -176,7 +176,7 @@ function ship(){ctx.save();ctx.translate(p.x,p.y);
  ctx.fillStyle='#0b1a40';ctx.beginPath();ctx.ellipse(0,-5,2.5,5,0,0,6.283);ctx.fill();
  ctx.globalAlpha=1;ctx.strokeStyle='#ff5a76';ctx.lineWidth=1.5;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,p.r,0,6.283);ctx.fill();ctx.stroke();
  ctx.restore()}
-function loop(ts){const dt=Math.min((ts-last)/1000||0,.05);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+function loop(ts){requestAnimationFrame(loop);const dt=Math.min((ts-last)/1000||0,.05);last=ts;update(dt);draw()}
 requestAnimationFrame(loop);
 function aim(e){const r=cv.getBoundingClientRect();tgt.x=e.clientX-r.left;tgt.y=e.clientY-r.top-(e.pointerType==='touch'?60:0);tgt.on=true}
 cv.addEventListener('pointermove',aim);cv.addEventListener('pointerdown',e=>{au();firing=true;aim(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
